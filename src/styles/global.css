@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* §3.3 Severity palettes. theme.ts swaps <html data-heat="…">; every  */
+/* component reads these custom properties, nothing hard-codes a tier. */
+/* ------------------------------------------------------------------ */
+
+:root[data-heat="calm"] {
+  --bg: #eaf6ff;
+  --primary: #0ea5e9;
+  --secondary: #083344;
+  --ink: #05202b;
+  --card-bg: #ffffff;
+  --accent-warm: #38bdf8; /* still cool-toned in calm state */
+}
+:root[data-heat="yellow"] {
+  --bg: #fff8e7;
+  --primary: #f59e0b;
+  --secondary: #0c4a6e;
+  --ink: #241a05;
+  --card-bg: #fffaf0;
+  --accent-warm: #fbbf24;
+}
+:root[data-heat="amber"] {
+  --bg: #ffe8d6;
+  --primary: #f97316;
+  --secondary: #7c2d12;
+  --ink: #2a0e00;
+  --card-bg: #fff3e9;
+  --accent-warm: #dc2626;
+}
+:root[data-heat="red"] {
+  --bg: #2a0a05;
+  --primary: #ff3b1f;
+  --secondary: #ff0844;
+  --ink: #fff3ec;
+  --card-bg: #3a0f08;
+  --accent-warm: #ffb703;
+}
+
+/* Base resets ------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Press Start 2P is never set below 14px — it's illegible small (§3.1). */
+.font-pixel {
+  font-family: "Press Start 2P", monospace;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+/* ------------------------------------------------------------------ */
+/* §3.6 Map heat-tint. Keyed off the same data-heat attribute so the   */
+/* basemap warms in lockstep with the rest of the UI, without touching */
+/* MapLibre's style internals.                                         */
+/* ------------------------------------------------------------------ */
+
+[data-heat="calm"] .map-container {
+  filter: none;
+}
+[data-heat="yellow"] .map-container {
+  filter: saturate(1.1);
+}
+[data-heat="amber"] .map-container {
+  filter: sepia(0.25) saturate(1.3) hue-rotate(-10deg);
+}
+[data-heat="red"] .map-container {
+  filter: sepia(0.4) saturate(1.6) hue-rotate(-20deg) brightness(0.9);
+}
+.map-container {
+  transition: filter 0.4s ease;
+}
+
+/* Pixel-art crispness for the SVG sprites (§3.4). */
+.pixel-sprite {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+/* Physical "pressed sticker" feedback for buttons (§3.2). */
+.btn-sticker {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.btn-sticker:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+}
+.btn-sticker:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* The poster/sticker card look (§3.2) — hard offset, zero blur, sharp edges. */
+.card-sticker {
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 #000;
+  border-radius: 0;
+  background: var(--card-bg);
+}
+
+/* Small pill/badge elements: 4px radius only, allowed slight rotation. */
+.pill {
+  border: 2px solid #000;
+  border-radius: 4px;
+}
+
+/* Custom scrollbar for the one scrolling element (the route step list). */
+.step-scroll {
+  max-height: 240px;
+  overflow-y: auto;
+}

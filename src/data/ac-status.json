@@ -1,0 +1,25 @@
+{
+  "lastVerified": "2026-07-29",
+  "source": "TfL 'Air Conditioned London' network map (user-supplied, 2026 edition)",
+  "lines": {
+    "elizabeth": { "label": "Elizabeth line", "acStatus": "full", "note": "Class 345 stock" },
+    "circle": { "label": "Circle", "acStatus": "full", "note": "S-Stock, sub-surface" },
+    "district": { "label": "District", "acStatus": "full", "note": "S-Stock, sub-surface" },
+    "hammersmith-city": { "label": "Hammersmith & City", "acStatus": "full", "note": "S-Stock, sub-surface" },
+    "metropolitan": { "label": "Metropolitan", "acStatus": "full", "note": "S-Stock, sub-surface" },
+    "thameslink": { "label": "Thameslink", "acStatus": "full", "note": "Class 717, central core only (St Pancras-Blackfriars-London Bridge/Elephant & Castle); TfL Journey Planner does not itself route Thameslink journeys reliably, see §6.2" },
+    "northern-city": { "label": "Northern City Line", "acStatus": "full", "note": "Moorgate-Finsbury Park, shares Class 717 fleet with Thameslink" },
+    "london-overground": { "label": "London Overground (all branches)", "acStatus": "partial", "note": "Mixed fleet, air-conditioned status depends on the specific unit in service and cannot be guaranteed per journey" },
+    "tram": { "label": "London Trams", "acStatus": "partial", "note": "Only the newer tram fleet has air conditioning" },
+    "bakerloo": { "label": "Bakerloo", "acStatus": "none", "note": "Deep tube stock" },
+    "central": { "label": "Central", "acStatus": "none", "note": "Deep tube stock" },
+    "jubilee": { "label": "Jubilee", "acStatus": "none", "note": "Deep tube stock" },
+    "northern": { "label": "Northern", "acStatus": "none", "note": "Deep tube stock" },
+    "piccadilly": { "label": "Piccadilly", "acStatus": "none", "note": "Deep tube stock" },
+    "victoria": { "label": "Victoria", "acStatus": "none", "note": "Deep tube stock" },
+    "waterloo-city": { "label": "Waterloo & City", "acStatus": "none", "note": "Deep tube stock" },
+    "dlr": { "label": "DLR", "acStatus": "unknown", "note": "Not shown on source map; scored as 'none' (fail safe) until confirmed", "scoreAs": "none" },
+    "bus": { "label": "Bus (all routes)", "acStatus": "none", "note": "Standard London buses are not air-conditioned" }
+  },
+  "defaultForUnmappedMode": { "acStatus": "unknown", "scoreAs": "none" }
+}

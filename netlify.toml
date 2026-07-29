@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[dev]
+  command = "vite"
+  targetPort = 5173
+  port = 8888
+  framework = "#custom"
+  autoLaunch = true
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# SPA fallback — single page, no client routes, but keep deep links safe.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
